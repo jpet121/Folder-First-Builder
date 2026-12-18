@@ -39,3 +39,5 @@ Keep private input files and job results outside the public repository.
 - Follow [TASKER.md](TASKER.md) and the [decision process](guides/PROCESS.md). Load [software guidance](guides/SOFTWARE.md) when the job requires it.
 - The optional [Python helper](scripts/README.md) creates folders and checks file changes. The core instructions require no Python installation.
 - See [release notes](RELEASE_NOTES.md), [file hashes](FILE_HASHES.json) and [credits](CREDITS.md) for scope, integrity and sources.
+
+[MIT license](LICENSE)
