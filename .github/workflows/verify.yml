@@ -1,0 +1,41 @@
+name: Builder checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Check published file inventory and SHA-256 hashes
+        shell: python
+        run: |
+          import hashlib, json, subprocess
+          from pathlib import Path
+
+          def git(*args):
+              return subprocess.check_output(['git', *args])
+
+          expected = json.loads(Path('FILE_HASHES.json').read_bytes())
+          # Check committed bytes even when Windows translates working tree line endings.
+          names = git('ls-files', '-z').decode().split('\0')
+          actual = {
+              path: hashlib.sha256(git('show', 'HEAD:' + path)).hexdigest()
+              for path in names if path and path != 'FILE_HASHES.json' and not path.startswith('.github/')
+          }
+          bad = sorted(k for k in expected.keys() | actual.keys() if expected.get(k) != actual.get(k))
+          if not actual or bad:
+              raise SystemExit(f'Check FILE_HASHES.json and these paths: {bad}')
+          print(f'Verified {len(actual)} package files.')
+      - name: Test scaffolding, checkpoints, verification and examples
+        run: python -B -m unittest discover -s tests -v
