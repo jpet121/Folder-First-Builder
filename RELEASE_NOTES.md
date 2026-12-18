@@ -1,4 +1,4 @@
-# Local revision of public 1.1.0
+# Folder-First Builder changes since 1.1.0
 
 Shorter instructions, stage-specific reads and optional compact verification. Default verification remains compatible. FILE_HASHES.json covers this revision. Historical checks below apply to the original release only.
 
