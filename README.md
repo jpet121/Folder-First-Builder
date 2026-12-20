@@ -1,7 +1,35 @@
 # Folder-First Builder
 
-Give a file-capable AI assistant your requirements and a new folder for the work.
-The assistant chooses a simple way to deliver the result, checks it against your requirements and saves progress so you can resume later.
+Turn requirements into a project handoff with a proposed solution, saved progress and checks that let you resume work later.
+
+**Who it helps**
+
+People building projects with a file-capable AI assistant.
+
+## Why it matters
+
+A new chat can lose decisions made during earlier work.
+
+The project folder keeps the original request and progress available for the next session.
+
+## Quick start
+
+Choose a new destination outside the Builder folder.
+
+1. Open [TASKER.md](TASKER.md) in your assistant.
+2. Use the first-run prompt below with your requirements.
+
+**Expected result**
+
+You get a recommendation to review before implementation.
+
+## Limits
+
+Approve the approach before the assistant creates the workspace.
+
+## Help
+
+See the [worked examples](examples/README.md) for sample requests.
 
 [Start here](START_HERE.md) · [Worked examples](examples/README.md) · [Optional Python helper](scripts/README.md) · [Automated checks](https://github.com/jpet121/Folder-First-Builder/actions/workflows/verify.yml)
 
