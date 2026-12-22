@@ -1,6 +1,6 @@
 # Public influences and third-party tools
 
-This is an independent folder-first workflow adaptation. The package contains its own operating instructions, templates, optional helper and synthetic examples. No transcripts, private documents, third-party skill implementations, books or original workflow archives are redistributed here.
+This is an independent folder-first workflow adaptation. The package contains its own operating instructions, templates and an optional helper. No transcripts, private documents, third-party skill implementations, books or original workflow archives are redistributed here.
 
 - Jake Van Clief and David McDermott, Interpretable Context Methodology: folder/context organization, scoped instructions, readable handoffs and editable artifacts. Paper: https://arxiv.org/abs/2603.16021
 - RyMac: practical folder-based operations, prototype/production examples and maintenance ideas. Channel: https://www.youtube.com/@RyMacHQ/videos

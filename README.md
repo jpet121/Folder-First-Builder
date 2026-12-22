@@ -29,12 +29,6 @@ New workspace: [destination]
 
 Review the proposed result, risks and checks. When ready, approve the build in the same conversation.
 
-## Try a weekly handoff
-
-Ask for a one-page note listing completed work, supporting evidence, unresolved issues and the next action.
-Compare the [example brief](examples/document-only/BRIEF.md) with the [finished note](examples/document-only/outputs/handoff.md).
-A document handles this job. For repeated file processing, a [short script](examples/repeated-text/BRIEF.md) can save manual work.
-
 ## Find your work
 
 Open `outputs/` in the new workspace for deliverables. Check `BRIEF.md` for decisions and evidence and `STATE.md` for remaining work.
@@ -45,10 +39,10 @@ Keep private input files and job results outside the public repository.
 
 - Follow [TASKER.md](TASKER.md) and the [decision process](guides/PROCESS.md). Load [software guidance](guides/SOFTWARE.md) when the job requires it.
 - The optional [Python helper](scripts/README.md) creates folders and checks file changes. The core instructions require no Python installation.
-- See [release notes](RELEASE_NOTES.md), [file hashes](FILE_HASHES.json) and [credits](CREDITS.md) for scope, integrity and sources.
+[Credits](CREDITS.md)
 
 [MIT license](LICENSE)
 
 ## Help
 
-[Start here](START_HERE.md) · [Worked examples](examples/README.md) · [Optional Python helper](scripts/README.md) · [Automated checks](https://github.com/jpet121/Folder-First-Builder/actions/workflows/verify.yml)
+[Start here](START_HERE.md) · [Optional Python helper](scripts/README.md) · [Automated checks](https://github.com/jpet121/Folder-First-Builder/actions/workflows/verify.yml)

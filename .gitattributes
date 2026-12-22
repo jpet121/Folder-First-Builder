@@ -1,0 +1,6 @@
+.github export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore
+examples export-ignore
+tests export-ignore
+FILE_HASHES.json export-ignore
