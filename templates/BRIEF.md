@@ -1,31 +1,21 @@
-# Brief — [job]
+# [Outcome] for [recipient]
 
-## Need
-Recipient, outcome, current method, frequency, inputs, destination and constraints.
-Intake (developed, partial or idea), original specification link, confirmed facts, assumptions, unresolved conflicts and build authority.
+Record original source and revision, existing process, frequency, inputs, destination, constraints and authority.
+Separate facts, assumptions, preferences, conflicts and pending decisions.
 
-## Requirements and evidence
-Preserve original IDs, priorities and acceptance criteria.
+| Original ID and priority | Source and requirement | Setup, action, expected effect | Mechanism | Actual evidence and status |
+|---|---|---|---|---|
+| | | | | Unperformed |
 
-| ID / source | Observable requirement | Check / example | Mechanism | Evidence | Status |
-| --- | --- | --- | --- | --- | --- |
-| | | | | | Not performed |
+## Decision and recovery
 
-## Decision
-Chosen form and rationale, simpler alternative and unmet requirement, component justifications, authoritative sources and adapters.
+Explain the selected form, simpler alternative and unmet need. Justify each component.
+Identify authoritative data and adapters. Describe the user journey and actual feedback.
+For each failure record trigger, impact, mitigation, detection, recovery and retest.
 
-## Failures
-| Failure | Impact | Mitigation | Check | Recovery |
-| --- | --- | --- | --- | --- |
+## Delivery record
 
-## Workflow
-Plain-language explanation, actual teach-back or pending, corrections and design effects.
-
-## Tools
-Stage, capability, installed skill/version/path if known, reason and result. Label adaptations, substitutes and blockers.
-
-## Software only
-Link design, interfaces, dependencies, integration, tests, reviews and run/recovery instructions. For screens include task mapping, prototype, inspection and reconciliation. Note visual references, design discoveries, target environments, mocks versus real checks and how combined stages preserve evidence. Reference the current baseline, failure repairs and ordered plan.
-
-## Handoff
-Artifacts, dependencies, commands, limits, validation status, recovery and next action.
+List tools, stage, purpose, version, actual use, substitutions and gaps.
+For software link the current design, interfaces, baseline, ordered work, tests and review.
+For screens link the task map, visual sources, prototype and interaction observations.
+Distinguish real integrations and fixtures. Record artifacts, dependencies, commands, limits, validation and next action.

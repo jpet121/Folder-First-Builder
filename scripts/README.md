@@ -1,21 +1,57 @@
-# Optional mechanics
+# Check a workspace
 
-Core folder prompting does not need this script. It is supplied because repeating safe scaffold creation and file-hash inventories is mechanical work. Python 3.8+ and its standard library are sufficient; no model calls, network or API key are used.
+Use Python 3.8+ with its standard library. Run these commands from Builder.
+Use python3 in place of python on Debian. Choose a fresh local path. Work with one writer and stop edits during a scan.
 
-Use `python` on Windows or `python3` on Debian, from the Builder folder. These examples use a new target under the current directory; choose your actual new destination. Quote paths and text containing spaces.
+## Create once
 
+```sh
+python scripts/workspace.py new ../Report --name Weekly --goal "Explain progress" --form document --reason "One handoff" --requirement "Cite evidence"
 ```
-python scripts/workspace.py new "../My New Report" --name "Weekly report" --goal "Give the owner a sourced weekly status memo" --form document --reason "A memo satisfies the reading and handoff need" --requirement "Each conclusion points to its supplied evidence"
-python scripts/workspace.py checkpoint "../My New Report" --note "First draft checked" --next "Review the conclusions with the owner"
-python scripts/workspace.py verify "../My New Report"
+
+Expect “scaffold only”. Fill in the job files and produce the result.
+Repeat --requirement for more cases. Choose document, workbook, files, html, script or app.
+For html, script or app supply --unmet with the requirement a simpler form misses.
+Use --stages research review only when separate handoffs help. Name stages with lowercase letters, digits, underscores or hyphens.
+An existing destination is refused. Inspect interrupted setup and preserve work before continuing.
+
+## Save reviewed work
+
+Update STATE.md. Keep a separate backup. A checkpoint stores hashes and instructions, never file contents.
+
+```sh
+python scripts/workspace.py checkpoint ../Report --note "Reviewed the draft" --next "Confirm the due date"
 ```
 
-For html/script/app, `--unmet` records the requirement that simpler options cannot meet. It is a rationale field, not an intelligent solution selector. The agent must evaluate the rationale. `--stages research review` adds contracts only if justified. Do not add them for symmetry.
+Read the next action and change counts.
 
-`new` refuses any existing destination, even an empty one. It creates a scaffold marked incomplete; the agent must replace stage-template instructions and produce the real result. If interrupted during creation, the target may be partial: inspect and resume intentionally or choose a different new destination. The script never deletes or merges an existing workspace.
+```sh
+python scripts/workspace.py resume ../Report --summary
+```
 
-Update STATE.md before checkpointing. A checkpoint inventories regular files and stores a continuation note, with a hash link to its predecessor. `verify` detects changed, missing or added files against the latest baseline. It does not decide whether the changes are good. Use `verify "../My New Report" --summary` for counts only. Exit codes and integrity checks stay the same. On differences rerun without `--summary` for all paths before accepting changes. After reviewing an intentional change, save a new checkpoint.
+Inspect the affected paths.
 
-Exclusions are .checkpoints, .git, __pycache__, .venv and node_modules directories. Linked paths/junctions are rejected to avoid reading outside the root. The helper is for a quiescent local workspace with one writer; it is not a transactional snapshot or concurrent-run coordinator. Keep credentials outside the workspace or use a more suitable backup strategy. Hashes do not prove factual correctness or authenticate a manifest.
+```sh
+python scripts/workspace.py verify ../Report
+```
 
-Exit codes: 0 saved/unchanged; 2 files differ; 1 invalid request or local I/O/manifest error. A process may leave a partial file if forcibly interrupted during writing; do not treat it as a valid checkpoint until JSON loads and verification succeeds. Independent backups remain useful.
+Verify reports changes alone.
+Use --summary with resume or verify for counts. Omit it to see paths.
+
+| Exit | Meaning | Next step |
+|---|---|---|
+| 0 | Saved or unchanged | Check the actual content and continue. |
+| 2 | Added, missing or changed files | Inspect paths. Restore accidental changes or checkpoint reviewed edits. |
+| 1 | Invalid input, unreadable files or damaged history | Read the error. Fix access or restore a known good copy. |
+
+## Interrupted work
+
+Keep damaged history for diagnosis. A temporary file ending in .tmp has no effect on saved history.
+Retry verification. If a numbered file is missing, changed or partial, restore the matching chain from backup.
+Without a backup, preserve the folder, inspect actual work and establish a new baseline in a separate job.
+Never use a new checkpoint to hide a failed check.
+
+Scan regular files. Avoid links, junctions and special files. Exclude .git, .checkpoints, __pycache__, .venv and node_modules directories.
+Use a local filesystem supporting exclusive file creation and hard links on Linux.
+Keep secrets elsewhere. Use a new job after 9,999 checkpoints.
+These local comparisons cannot authenticate the newest record, detect a removed tail, restore files or prove correctness.

@@ -1,48 +1,32 @@
 # Folder-First Builder
 
-Turn requirements into a project handoff with a proposed solution, saved progress and checks that let you resume work later.
+Create a project handoff with the result, source materials and instructions for resuming work.
 
-**Who it helps**
-
-People building projects with a file-capable AI assistant.
-
-## Why it matters
-
-A new chat can lose decisions made during earlier work.
-
-The project folder keeps the original request and progress available for the next session.
+Start with a folder and a file-capable assistant. Use Python only if you want automatic change checks.
 
 ## First run
 
-1. [Download the source ZIP](https://github.com/jpet121/Folder-First-Builder/archive/refs/heads/main.zip) and extract the entire folder, or clone this repository.
-2. Open the folder containing [TASKER.md](TASKER.md) in Codex or another assistant with file access.
-3. Give the assistant access to the relevant inputs. Choose a new destination outside the Builder folder.
-4. Paste the prompt below and replace the text in brackets. Review and approve the proposed approach before the assistant creates the workspace.
+1. Extract the whole Builder folder. Open it with your assistant.
+2. Grant access to the inputs. Choose an unused job folder outside Builder.
+3. Paste this request, replacing the brackets.
 
-```text
-Follow TASKER.md in this folder. Preserve my supplied requirements as the baseline.
-Explain your recommendation and wait for my approval before creating the workspace or implementing it.
+> Follow TASKER.md. Make [result] for [recipient] using [files or requirements].
+> Work in [new folder]. Preserve my requirements and originals.
+> Explain your choice, how I can check it and how to recover. Wait for approval before creating anything.
 
-Requirements: [text or paths]
-New workspace: [destination]
-```
+If you already authorize the work, replace the last sentence with “Build, test and save the handoff.”
 
-Review the proposed result, risks and checks. When ready, approve the build in the same conversation.
+## What do I open?
 
-## Find your work
+| I need to… | Open |
+|---|---|
+| Check a proposal or continue yesterday’s job | [Start and resume](START_HERE.md) |
+| See a finished example | [Weekly handoff](examples/document-only/outputs/handoff.md) |
+| Choose a note, workbook, script or interface | [Worked decisions](examples/README.md) |
+| Detect changes since a checkpoint | [Optional helper](scripts/README.md) |
+| Operate the Builder as an agent | [Task instructions](TASKER.md) |
 
-Open `outputs/` in the new workspace for deliverables. Check `BRIEF.md` for decisions and evidence and `STATE.md` for remaining work.
-Use [resume and recovery instructions](START_HERE.md#resume-a-job) after an interruption.
-Keep private input files and job results outside the public repository.
+In your job folder, open `outputs/` for the result. Check `BRIEF.md` for evidence and `STATE.md` for the next step.
+Keep jobs, credentials and private records out of this package.
 
-## For agents and contributors
-
-- Follow [TASKER.md](TASKER.md) and the [decision process](guides/PROCESS.md). Load [software guidance](guides/SOFTWARE.md) when the job requires it.
-- The optional [Python helper](scripts/README.md) creates folders and checks file changes. The core instructions require no Python installation.
-[Credits](CREDITS.md)
-
-[MIT license](LICENSE)
-
-## Help
-
-[Start here](START_HERE.md) · [Optional Python helper](scripts/README.md) · [Automated checks](https://github.com/jpet121/Folder-First-Builder/actions/workflows/verify.yml)
+[Changes](RELEASE_NOTES.md) · [Inventory](FILE_HASHES.json) · [Credits](CREDITS.md) · [License](LICENSE)

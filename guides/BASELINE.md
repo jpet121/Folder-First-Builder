@@ -1,33 +1,36 @@
-# Reconcile, simplify and prepare the build
+# Reconcile before implementation
 
-Reconcile after prototype inspection or headless architecture, before implementation.
+Start after inspecting the prototype or headless design. Verify exact source, design and decision revisions.
+Check required digests. Record approval status and authority separately.
 
-## 1. One coherent operative contract
+## Check both directions
 
-Identify the exact requirements and design/prototype revisions, source identities, scope, decisions and actual approval status. Check hashes when a handoff relies on them. Inventory requirements and child acceptance cases from the original material first, including obligations in prose, tables, formulas, data contracts, permissions, UI states, exclusions and failure contracts. Preserve IDs/namespaces and exact units, thresholds, exceptions and roles.
+Read source prose, tables, formulas, roles, permissions, data contracts, exclusions and failures.
+Preserve namespaces, priorities, units, thresholds and exceptions.
+Map each obligation and child case to a mechanism, observable effect and test.
+Trace each screen, control and background behavior back to a source or explicit engineering proposal.
+Use a distinguishing input to settle conflicts. Matching IDs alone cannot prove meaning.
 
-Reconcile both directions: every in-scope obligation needs a mechanism/expected outcome and verification; every operative screen, behavior and mechanism needs source authority or a clearly labelled engineering recommendation. Nonvisual obligations stay in the contract with their real checks. Matching counts or IDs alone cannot establish equivalent meaning. Use concrete distinguishing inputs for consequential conflicts.
+Repair discrepancies within authority. Send proposed changes in scope, behavior or UI to the owner.
+Separate simulations, observations, proposals and deferred work. Pause only affected actions.
+For a required revision lock, present the exact revision and digest and wait for the decision.
 
-Resolve discrepancies within authority. Return a proposed change to agreed behavior/UI/scope to the relevant owner decision and update affected requirements/acceptance. Preserve settled work and mark only the dependent scope blocked. Keep proposals, deferred items, simulated effects and observed prototype results distinct.
+## Challenge the design
 
-For a compact task, BRIEF.md may hold the operative baseline and mappings. For a project with a user-selected formal reconciliation contract or a required structured build baseline, produce its self-contained FINAL_BASELINE.json and required audit/manifest. Include the complete operative obligations, UI states/design constraints, data/interfaces, roles, targets, recovery and acceptance setup/action/expected result. Source pointers provide provenance; they cannot stand in for missing build instructions. Use the real selected schemas/validators, strict JSON parsing and original reference digests when those contracts apply. For formal contracts consult WORKFLOW.md.
+Walk through first use, a normal task and likely recovery. Include access, search, reset or import when required.
+Try removing or merging each mechanism. Record which case would fail.
+Compare adequate alternatives on effort, maintenance, operation and testing. Say what evidence would change the decision.
 
-Preserve actual owner-lock and build-authority status separately. If the user/project requires an exact-revision lock, present that concrete revision/digest and wait for the decision. A generic folder guide or an old embedded approval does not grant authority. Existing session authorization can cover routine design/build work without adding approval at every handoff.
+For each concern record trigger, affected IDs, expected result, predicted or observed failure, impact, repair and remaining risk.
+Test the repair alongside valid cases and other fixes.
+Recheck the saved solution against the original sources. Record reviewer, method and effort if known.
+Meet any required independent review. Flag missing review honestly.
 
-## 2. Final simplest-solution and failure review
+## Order the work
 
-Against the reconciled contract, walk one complete normal task and its credible failure/recovery paths. Map each mandatory requirement and child case to its mechanism, observable expected result and verification method. Preserve promised UI/accessibility and platform behavior.
-
-Try deleting, merging or replacing each added mechanism with an existing capability. Identify the acceptance case that would fail. When several choices satisfy the contract, compare delivery effort, dependencies, operability, verification cost and maintainability. Choose the simplest adequate solution without weakening the contract. Record important assumptions and observations that would disprove them.
-
-Find specific failures before prescribing fixes. Record trigger/starting state, affected IDs, required outcome, predicted or observed failure, impact, proposed repair, distinguishing check and residual risk. Label a prediction as such. Include first use, search, demo reset, own sources, permissions, interruption and other hard boundaries only where relevant. Challenge repairs in combination and check that a fix still permits valid work.
-
-Perform a critique-and-repair pass against the original sources and the actual saved solution. Reuse valid work. A distinct review pass need not require a different vendor/model, a paid panel or a complete duplicate document set. Record actual reviewer/method/effort when known. If a selected project policy requires a separate independent reviewer or exact gate, honor that requirement or report it unmet; self-review cannot replace it.
-
-## 3. Actionable handoff and ordered work
-
-Prepare one current repaired implementation design, finding dispositions and a dependency-ordered plan. Each implementation ticket/work item identifies requirement and acceptance IDs, applicable UI/data contracts, relevant failure findings, prerequisites, observable done conditions and evidence. For a small project, sections in BRIEF.md can serve these roles. Larger/formal module-driven jobs use the selected exact handoff files and package checks.
-
-Verify required assets, prerequisites, source revisions and authorized integration access. Keep credentials and private evaluation answers out of distributed packages. Preserve production correctness, AI-quality evaluation when AI exists, and whole-workflow usefulness as separate evidence responsibilities; they do not automatically require separate services or agents.
-
-Proceed to implementation only for coherent, authorized work with required inputs, repairs and an actionable plan. Identify remaining blockers. Verify actual product behavior separately.
+Keep one repaired design and finding disposition list. Order work by dependency.
+For each item name IDs, prerequisites, data or screen contracts, failure findings, observable completion and evidence.
+Check assets and integration access. Separate production behavior, AI quality and whole-task usefulness.
+Exclude secrets and private evaluation answers from packages.
+Use BRIEF.md for a compact job or the [required formal records](WORKFLOW.md).
+Start only coherent, authorized work.

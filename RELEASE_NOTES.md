@@ -1,0 +1,10 @@
+# Changes since the local 1.1.0 package
+
+Use resume to read the saved next action alongside changed files. Existing new, checkpoint and verify commands remain available.
+The helper validates the whole numbered history before accepting a new checkpoint.
+It writes a temporary file first. Duplicate numbers, malformed records and blank new handoffs are refused.
+Keep existing workspaces and backups separate. See [recovery](scripts/README.md).
+
+Run `python -B -m unittest discover -s tests -v` from this folder.
+The [inventory](FILE_HASHES.json) covers package files except itself and GitHub automation.
+Verify source identity separately. Keep private jobs and evidence out of published copies.

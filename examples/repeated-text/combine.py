@@ -1,25 +1,27 @@
-#!/usr/bin/env python3
-"""Synthetic example: combine local UTF-8 text, with no model/network calls."""
-from pathlib import Path
+"""Join immediate UTF-8 text files by filename. Choose an unused output outside the source."""
 import argparse
+import stat
+from pathlib import Path
 
 
 def combine(source, output):
-    source = Path(source).resolve()
-    output = Path(output).resolve()
-    if not source.is_dir():
-        raise ValueError('Input directory is missing.')
-    if output == source or source in output.parents:
-        raise ValueError('Output must be outside the input directory.')
-    files = sorted(source.glob('*.txt'), key=lambda p: p.name)
-    if not files:
-        raise ValueError('No text inputs.')
-    if any(p.is_symlink() or not p.is_file() for p in files):
-        raise ValueError('Only regular text inputs are supported.')
-    content = '\n\n'.join('## %s\n\n%s' % (p.name, p.read_text(encoding='utf-8').strip()) for p in files) + '\n'
-    with output.open('x', encoding='utf-8', newline='\n') as stream:
-        stream.write(content)
-    return len(files)
+    folder, dest = Path(source), Path(output)
+    if folder.is_symlink() or not folder.is_dir():
+        raise ValueError('Choose a direct input folder.')
+    target = dest.resolve()
+    if folder.resolve() in (target, *target.parents):
+        raise ValueError('Choose an output outside the input folder.')
+    sections = []
+    for path in sorted(folder.glob('*.txt'), key=lambda item: item.name):
+        info = path.lstat()
+        if not stat.S_ISREG(info.st_mode) or getattr(info, 'st_file_attributes', 0) & 1024:
+            raise ValueError('Use regular text files only.')
+        sections.append(f'## {path.name}\n\n' + path.read_text(encoding='utf8').strip())
+    if not sections:
+        raise ValueError('Supply at least one .txt file.')
+    with dest.open('xb') as stream:
+        stream.write(('\n\n'.join(sections)+'\n').encode('utf8'))
+    return len(sections)
 
 
 if __name__ == '__main__':
@@ -28,6 +30,6 @@ if __name__ == '__main__':
     parser.add_argument('output')
     args = parser.parse_args()
     try:
-        print('Combined %d files.' % combine(args.source, args.output))
-    except (OSError, ValueError, UnicodeError) as error:
-        parser.exit(1, str(error) + '\n')
+        print(f'Combined {combine(args.source, args.output)} files.')
+    except (ValueError, OSError) as exc:
+        parser.exit(1, str(exc)+'\n')

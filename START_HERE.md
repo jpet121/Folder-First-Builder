@@ -1,48 +1,26 @@
-# Start here
+# Start a job
 
-Use the [first-run prompt](README.md#first-run) with an assistant that can read your inputs and write the result.
-For a browser chat, upload or connect the files and confirm that you can save the output.
-A path typed into chat alone does not grant access.
+Use a file-capable assistant. In browser chat, attach or connect the files and confirm you can save results.
+Naming a folder alone grants no access.
 
-## Describe the job
+> Read TASKER.md. Use [specification or idea]. Help [person] achieve [outcome].
+> Preserve existing work. Use [unused destination]. Show me the proposed result and checks before building.
 
-Share an existing specification unchanged, including its IDs, priorities and acceptance criteria.
-If you have only an idea, describe the recipient and the task. Ask for one focused question at a time.
-Choose an unused destination such as a new `Weekly handoff` folder beside the Builder folder.
+Give the assistant any complete specification unchanged. For an idea, request one focused question at a time.
+Check the example output, the case for extra tools, any external cost and the failure plan.
+To proceed, say “Build the agreed scope here. Verify it and save progress.”
+State any service, spending or release limits.
 
-Check the proposal against three questions.
-
-- What will I open or run?
-- Why would a simpler document, workbook or existing tool fall short?
-- What evidence will demonstrate success, including a likely failure case?
-
-## Approve and inspect
-
-When the proposal meets your needs, send this instruction.
-
-```text
-Proceed with the agreed scope at the named destination.
-Complete the deliverable, verify it and save progress.
-Ask before any external commitment outside this authorization.
-```
-
-If you already authorize implementation, replace the approval pause in the first prompt with that instruction.
-Confirm any additional software, service access or deployment required for your job.
-
-Open the result and try a representative task. For a workbook, check a calculation against a known answer.
-For a user interface, try the main interaction and a recovery step.
-Look for untested targets or missing user validation in the job's state.
+Open a result yourself. Try a known calculation or repeat a task after an input error.
+Check BRIEF.md for evidence and STATE.md for outstanding work.
 
 ## Resume a job
 
-Open the job folder containing its own `TASKER.md` and `STATE.md`. Give your assistant this request.
+Open the job folder. Keep all partial files. Use the job’s own instructions.
 
-```text
-Read TASKER.md and STATE.md. Inspect the existing inputs, outputs and acceptance evidence.
-Continue from the first unfinished step. Preserve my work and recheck anything affected by changed inputs.
-```
+> Read TASKER.md, STATE.md and BRIEF.md. Inspect current inputs, results and evidence.
+> Preserve my edits. Recheck affected work and continue at the first unfinished action.
 
-If setup stopped partway through, inspect the partial folder before continuing. Never generate a new workspace over it.
-If you used the [checkpoint helper](scripts/README.md), check for changed files with `verify --summary` and the workspace path.
-Rerun without `--summary` to identify individual files. Review changes before saving another checkpoint.
-Keep separate backups. A matching hash only establishes that file bytes match the recorded baseline.
+If setup stopped early, inspect what exists and complete only missing work.
+If you saved a checkpoint, [inspect changes](scripts/README.md) before accepting another baseline.
+Recover missing content from a separate backup. Checkpoints contain file fingerprints only.

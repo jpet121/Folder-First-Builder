@@ -1,11 +1,11 @@
-# [Job] — [status, timestamp and zone]
+# [Job] · [time and zone]
 
-- Objective and canonical brief path
-- Completed work and evidence links (separate plans)
-- Decisions, reasons, affected IDs and authoritative paths
-- Failures, stale or missing checks, open questions and user validation
-- Next unfinished action, inputs and expected output
+- Outcome, status and brief location
+- Completed actions and evidence paths
+- Decisions, reasons, affected IDs and sources
+- Failed, stale or missing checks and user validation
+- Next action, required input and expected result
 
-## Large passes and handoffs
-Record objective, source IDs/hashes, full reads or extracts, source/draft character counts and labelled estimates.
-Include budget and environment limit. Record session, interval and provider input/cached/output counts when available, otherwise unknown.
+For large passes record the goal, source IDs or hashes, full reads or extracts, draft and source character counts.
+Label estimates. Record budget, environment and session interval. Use provider counts for input, cached and output tokens when available.
+Mark missing counts unknown.

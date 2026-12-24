@@ -1,43 +1,23 @@
-# Software delivery
+# Deliver maintained software
 
-Use after solution selection. Work through the sections in order. On resume read the active section and revisit prerequisites affected by changes. Keep one trace from original requirement through design and implementation to evidence. Split records only for distinct owners, audiences or handoffs.
+1. Allocate each requirement and child case to a mechanism, owner and observable check.
+   Map users, data flows, normal and failure paths, integrations, platforms, offline needs, access, accessibility and performance.
+2. Use [tool selection](TOOLBOX.md). Check available runtimes, packages, browsers and services.
+   Verify changing interfaces against current documentation. Probe uncertain dependencies before committing.
+3. Define data shapes, storage, configuration, commands, errors and interface contracts. Justify stack choices against simpler alternatives.
+   Address identity, permissions, secrets, validation, concurrent writes, retries, backup and recovery where needed.
+   For screens use [interaction design](UI.md). For headless work describe the actual operator interface.
+4. Before implementation, complete [baseline review](BASELINE.md). Apply [selected project policies](WORKFLOW.md).
+   Return material changes to the owner and update affected cases.
+5. Build one real journey through the layers. Reuse a viable working slice.
+   Finish each integration, setting, control and failure path. Replace simulations where actual effects are required.
+   Diagnose defects from a reproduction. Preserve user work on retries.
+6. Exercise the delivered entry point. Inspect real outputs, malformed inputs, guards, repeat runs and recovery.
+   Test real services within authority. Identify mocks. Measure relevant accessibility, security and performance requirements.
+   Repeat applicable UI journeys against the product. Record missing target or integration evidence.
+7. Review the actual change against the sources. Record reviewer, methods, risks, findings and repairs.
+   Simplify, retest and update the requirement map. Keep user validation separate.
 
-## 1. Allocate
-
-Use the existing intake. Map every requirement and child example to a mechanism and check. Resolve or flag blocking conflicts. Identify users, normal and failure paths, ownership, integrations, platforms and applicable constraints including offline use, dependencies, accessibility, performance and data handling. Update the allocation as design evolves.
-
-## 2. Capabilities
-
-Consult TOOLBOX.md for stage selection. Check actual languages, packages, services, browsers and connectors. Verify changing dependencies and integrations against current documentation. Probe uncertain mechanisms cheaply. Record blockers. Seek installation only for required missing capabilities without authorized substitutes. Apply mandatory project policies and respect delegation authority.
-
-## 3. Design and repair before implementation
-
-Define interaction, data shape, storage, interfaces, configuration, errors and integration contracts for the real environment. Justify the stack and alternatives. Hide real complexity behind simple interfaces. Establish ownership before concurrent writes. Cover identity, permissions, secrets, validation, repeat safety, retries, backup and recovery as risks warrant.
-
-For screens, forms, navigation or dashboards, read UI.md and inspect the working prototype. For headless work, record why and describe the operator interface.
-Read BASELINE.md before implementation. Reconcile requirements and design, repair the solution and failures, and prepare ordered work. Return material changes to reconciliation and owner decisions. Honor approval holds and block dependent work on unresolved mandatory conflicts.
-For selected formal modules or engineering policies, consult WORKFLOW.md and apply their real contracts and validators.
-
-## 4. Implement
-
-Run one representative journey through real layers before expanding. Reuse matching prototype code and checks. Replace simulations where real behavior is required. Test observable interfaces and label fixtures. Use relevant planning, implementation, TDD and diagnosis skills. Where optional skills are absent follow the explicit plan.
-
-Finish all paths in verifiable increments including configuration, integration, error handling and usable controls. Preserve user work on repeated runs. Diagnose reproducible failures before changing code. Reject stubs, hard-coded successes and compile-only evidence.
-
-## 5. Integrate and verify
-
-Run representative journeys against the actual UI or CLI including arguments, results and failures. Exercise required real services where authorized and available. Identify mocks. Keep prototype checks separate from final tests.
-
-Use unit, integration, end-to-end, inspection or demonstration evidence according to risk. Check valid and invalid guard inputs. Exercise repeat runs and recovery for state and external actions. Check applicable accessibility, security and performance with measurements.
-
-Where required test first use, realistic roles/data, safe reset, own-source setup/refresh/rejection, unscripted searches with permissions and production/AI/evaluation boundaries. Record requirement results per PROCESS.md. Repair causes, rerun affected checks and mark stale evidence. Limit expansion to changes or unresolved risks. Missing target or integration checks prevent full verification.
-
-## 6. Review
-
-Apply relevant code review to the actual change and original requirements. Review behavior, maintainability, complexity and risk controls. Resolve or disclose material findings and impact. Simplify and retest. Assess representative use separately from actual user validation. Report real reviewers and methods.
-
-## 7. Handoff
-
-Deliver working artifacts, dependency/setup commands, configuration, run/stop instructions, sample input/output, limits, maintenance and recovery. Tailor the job's TASKER.md to its interfaces, local paths and commands so it works independently. Retain baseline, decisions and evidence. Include agreed support files and external prerequisites. Exclude credentials.
-
-Perform authorized setup and execution. Include deployment configuration only within scope. Finish local work before requesting any remaining release authorization. Record implementation, environment verification and deployment separately. Checkpoint and stop at the agreed scope.
+Provide setup, configuration, dependency versions, sample input and output, run, stop, maintenance and recovery steps.
+Test authorized setup. Keep credentials external. Record implementation, integration, deployment and validation separately.
+Include deployment only within scope. Save enough local instructions to continue without this chat.
