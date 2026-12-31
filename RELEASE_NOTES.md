@@ -1,3 +1,7 @@
+# 1.2.1
+
+The README now shows how folders, written rules and templates work together as a reusable tool. Follow an invoice check across two months, change a rule and test it in a fresh chat. RepoBrief metadata now reflects the same approach. No runtime changes.
+
 # 1.2.0
 
 Resume, verify and checkpoint now reject blank saved handoffs, invalid timestamps and mismatched checkpoint filenames. The text example preserves indentation and trailing spaces. The README and GitHub metadata were refreshed with RepoBrief.

@@ -1,11 +1,14 @@
 {
-  "description": "Create a project handoff with source files, a checked result and a saved next step so anyone can resume work without the original chat.",
+  "description": "Build reusable tools with folders, plain-English instructions and templates. Your AI assistant runs them. Add software only when needed.",
   "topics": [
-    "project-handoff",
+    "folder-first",
+    "file-based-workflows",
     "ai-assistant",
+    "reusable-tools",
+    "plain-english",
     "workflow",
-    "documentation",
-    "python",
-    "checkpoints"
+    "templates",
+    "task-automation",
+    "codex"
   ]
 }

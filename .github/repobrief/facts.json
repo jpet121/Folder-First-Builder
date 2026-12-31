@@ -1,1 +1,15 @@
-{"name":"Folder-First Builder","keyword":"project handoff","about":"Create a project handoff with source files, a checked result and a saved next step so anyone can resume work without the original chat.","needs":"Open the extracted Builder folder with a file-capable assistant. Python is optional for automatic change checks.","steps":["Choose an unused job folder outside Builder and grant access to your inputs.","Ask your assistant to follow [TASKER.md](TASKER.md). Specify the result, recipient, input files and job folder.","Review the proposal and authorize the assistant to build, test and save the handoff."],"result":"Open `outputs/` in the job folder. Check `BRIEF.md` for evidence and `STATE.md` for the next step.","limits":"Keep jobs, credentials and private records outside Builder. Checkpoints detect changes and cannot restore lost files. Keep backups.","help":"See [Start and resume](START_HERE.md), [worked examples](examples/README.md) and the [optional helper](scripts/README.md).","topics":["project-handoff","ai-assistant","workflow","documentation","python","checkpoints"]}
+{
+  "name": "Folder-First Builder",
+  "keyword": "reusable tools",
+  "about": "Build reusable tools with folders, plain-English instructions and templates. Your AI assistant runs them. Add software only when needed.",
+  "needs": "Open Folder-First Builder with an AI assistant that can read and write files. Give it sample inputs and choose a separate folder for your tool.",
+  "steps": [
+    "Ask the assistant to read TASKER.md and design a folder for a recurring task, such as checking invoices against purchase orders.",
+    "Review the rules, input folders and output template. Ask which requirement would justify any extra software.",
+    "Approve the build and test it on a known example and a problem case. Open the tool folder in a fresh chat and ask the assistant to follow its TASKER.md."
+  ],
+  "result": "Check the saved report against the original files. If you have to repeat a rule, save it in the folder and try again.",
+  "limits": "Your assistant runs the task when asked. Adding files does not start processing. Keep backups and review results before acting on them.",
+  "help": "See START_HERE.md for setup and examples/README.md for examples.",
+  "topics": ["folder-first", "file-based-workflows", "ai-assistant", "reusable-tools", "plain-english", "workflow", "templates", "task-automation", "codex"]
+}
