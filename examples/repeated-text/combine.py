@@ -16,7 +16,11 @@ def combine(source, output):
         info = path.lstat()
         if not stat.S_ISREG(info.st_mode) or getattr(info, 'st_file_attributes', 0) & 1024:
             raise ValueError('Use regular text files only.')
-        sections.append(f'## {path.name}\n\n' + path.read_text(encoding='utf8').strip())
+        body = path.read_text(encoding='utf8')
+        # One terminal LF is supplied by the separator or final newline.
+        if body.endswith('\n'):
+            body = body[:-1]
+        sections.append(f'## {path.name}\n\n' + body)
     if not sections:
         raise ValueError('Supply at least one .txt file.')
     with dest.open('xb') as stream:

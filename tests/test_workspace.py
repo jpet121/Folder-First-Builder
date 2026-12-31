@@ -127,6 +127,15 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn('evidence', text)
         self.assertFalse((BASE / 'examples/document-only/scripts').exists())
 
+    def test_combine_whitespace(self):
+        source = self.root / 'inputs'
+        source.mkdir()
+        (source / 'a.txt').write_bytes(b'    Item  \n')
+        (source / 'b.txt').write_bytes(b'\tEnd  ')
+        output = self.root / 'combined.txt'
+        combiner.combine(source, output)
+        self.assertEqual(output.read_bytes(), b'## a.txt\n\n    Item  \n\n## b.txt\n\n\tEnd  \n')
+
     def test_combine_known_answer_and_collision(self):
         source = self.root / 'inputs'
         source.mkdir()

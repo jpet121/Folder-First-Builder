@@ -1,0 +1,11 @@
+{
+  "description": "Create a project handoff with source files, a checked result and a saved next step so anyone can resume work without the original chat.",
+  "topics": [
+    "project-handoff",
+    "ai-assistant",
+    "workflow",
+    "documentation",
+    "python",
+    "checkpoints"
+  ]
+}

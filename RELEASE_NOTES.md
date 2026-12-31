@@ -1,3 +1,7 @@
+# 1.2.0
+
+Resume, verify and checkpoint now reject blank saved handoffs, invalid timestamps and mismatched checkpoint filenames. The text example preserves indentation and trailing spaces. The README and GitHub metadata were refreshed with RepoBrief.
+
 # Changes since the local 1.1.0 package
 
 Use resume to read the saved next action alongside changed files. Existing new, checkpoint and verify commands remain available.

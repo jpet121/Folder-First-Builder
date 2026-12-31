@@ -1,20 +1,28 @@
 # Folder-First Builder
 
-Create a project handoff with the result, source materials and instructions for resuming work.
+Create a project handoff with source files, a checked result and a saved next step so anyone can resume work without the original chat.
 
-Start with a folder and a file-capable assistant. Use Python only if you want automatic change checks.
+## Quick start
 
-## First run
+Open the extracted Builder folder with a file-capable assistant. Python is optional for automatic change checks.
 
-1. Extract the whole Builder folder. Open it with your assistant.
-2. Grant access to the inputs. Choose an unused job folder outside Builder.
-3. Paste this request, replacing the brackets.
+1. Choose an unused job folder outside Builder and grant access to your inputs.
+2. Ask your assistant to follow [TASKER.md](TASKER.md). Specify the result, recipient, input files and job folder.
+3. Review the proposal and authorize the assistant to build, test and save the handoff.
 
 > Follow TASKER.md. Make [result] for [recipient] using [files or requirements].
 > Work in [new folder]. Preserve my requirements and originals.
 > Explain your choice, how I can check it and how to recover. Wait for approval before creating anything.
 
 If you already authorize the work, replace the last sentence with “Build, test and save the handoff.”
+
+## Check the result
+
+Open `outputs/` in the job folder. Check `BRIEF.md` for evidence and `STATE.md` for the next step.
+
+## Limitations
+
+Keep jobs, credentials and private records outside Builder. Checkpoints detect changes and cannot restore lost files. Keep backups.
 
 ## What do I open?
 
@@ -25,8 +33,5 @@ If you already authorize the work, replace the last sentence with “Build, test
 | Choose a note, workbook, script or interface | [Worked decisions](examples/README.md) |
 | Detect changes since a checkpoint | [Optional helper](scripts/README.md) |
 | Operate the Builder as an agent | [Task instructions](TASKER.md) |
-
-In your job folder, open `outputs/` for the result. Check `BRIEF.md` for evidence and `STATE.md` for the next step.
-Keep jobs, credentials and private records out of this package.
 
 [Changes](RELEASE_NOTES.md) · [Inventory](FILE_HASHES.json) · [Credits](CREDITS.md) · [License](LICENSE)

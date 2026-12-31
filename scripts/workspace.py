@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Create a folder, record a baseline, or inspect the next action and file changes."""
 import argparse
+from datetime import datetime
 import hashlib
 import json
 import os
@@ -143,6 +144,10 @@ def validate(row, previous):
     require('previous' in row and row['previous'] == previous, 'Previous checkpoint changed.')
     for field in ('created_utc', 'scope', 'note', 'next_action'):
         require(isinstance(row.get(field), str), 'Missing checkpoint field: ' + field)
+    require(row['note'].strip() and row['next_action'].strip(), 'Blank checkpoint handoff.')
+    stamp = row['created_utc']
+    require(re.fullmatch('[0-9]{8}T[0-9]{12}Z', stamp), 'Invalid checkpoint timestamp.')
+    datetime.strptime(stamp, '%Y%m%dT%H%M%S%fZ')
     files = row.get('files')
     require(isinstance(files, dict) and 'TASKER.md' in files, 'Missing file inventory.')
     for key, item in files.items():
@@ -166,6 +171,7 @@ def history(folder):
             raw = f.read()
         last = json.loads(raw.decode('utf8'), object_pairs_hook=unique)
         validate(last, previous)
+        require(name == f"{index:04d}-{last['created_utc']}.json", 'Invalid checkpoint name: ' + name)
         previous = dict(name=name, sha256=hashlib.sha256(raw).hexdigest())
     return len(names), previous, last
 

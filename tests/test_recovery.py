@@ -33,6 +33,47 @@ class Recovery(unittest.TestCase):
     def save(self):
         return Path(self.call('checkpoint', self.job, '--note', 'Done', '--next', 'Inspect') ['checkpoint'])
 
+    def assert_history_refused(self, path):
+        original = path.read_bytes()
+        for args in [('resume',), ('verify',), ('checkpoint', '--note', 'OK', '--next', 'Read')]:
+            with self.subTest(command=args[0]):
+                self.call(args[0], self.job, *args[1:], expected=1)
+                self.assertEqual(list(path.parent.iterdir()), [path])
+                self.assertEqual(path.read_bytes(), original)
+            # Isolate later assertions when testing an unfixed writer.
+            for extra in path.parent.glob('0002-*.json'):
+                extra.unlink()
+
+    def test_blank_saved_handoff(self):
+        original = self.first.read_bytes()
+        for field in ('next_action', 'note'):
+            with self.subTest(field=field):
+                row = json.loads(original)
+                row[field] = '   '
+                self.first.write_text(json.dumps(row), encoding='utf8')
+                self.assert_history_refused(self.first)
+        self.first.write_bytes(original)
+        self.assertEqual(self.call('resume', self.job)['next_action'], 'Inspect')
+
+    def test_renamed_latest(self):
+        wrong = self.first.with_name('0001-wrong.json')
+        self.first.rename(wrong)
+        self.assert_history_refused(wrong)
+        wrong.rename(self.first)
+        self.call('verify', self.job)
+        self.save()
+
+    def test_invalid_saved_timestamp(self):
+        row = json.loads(self.first.read_bytes())
+        self.first.unlink()
+        for stamp in ('20260230T105500123456Z', '20260220T10550012345Z'):
+            with self.subTest(stamp=stamp):
+                path = self.first.with_name('0001-' + stamp + '.json')
+                row['created_utc'] = stamp
+                path.write_text(json.dumps(row), encoding='utf8')
+                self.assert_history_refused(path)
+                path.unlink()
+
     def test_older_change(self):
         self.save()
         self.save()
